@@ -52,7 +52,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);height:100vh;
 .unsaved.on{display:inline-flex;}
 
 /* ── FILTERBAR ── */
-.filterbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px 16px;background:var(--bg2);border-bottom:1px solid var(--brd);flex-shrink:0;overflow:visible;position:relative;z-index:200;}
+.filterbar{padding:5px 16px;background:var(--bg2);border-bottom:1px solid var(--brd);flex-shrink:0;position:relative;z-index:200;}
+.filter-controls{position:relative;max-width:1120px;}
+.filter-fields{display:grid;grid-template-columns:repeat(6,minmax(152px,1fr));align-items:center;gap:7px;overflow-x:auto;scrollbar-width:thin;}
+.filter-fields .chips{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:thin;}
+.filter-fields .chip{padding-inline:3px;}
+.filter-fields select,.filter-fields input{width:100%;min-width:0;height:24px;text-overflow:ellipsis;}
 .fl{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
 .chips{display:flex;gap:3px;flex-wrap:wrap;}
 .chip{padding:2px 8px;border-radius:14px;font-size:11px;font-weight:500;border:1px solid var(--brd2);background:var(--bg3);color:var(--ink3);cursor:pointer;transition:all .1s;white-space:nowrap;}
@@ -384,13 +389,12 @@ td.cell.s-empty .c-bar-fill{background:#94a3b8;}
 .work-tag{display:flex;align-items:center;gap:3px;padding:2px 6px;border-radius:10px;font-size:10px;font-weight:500;background:var(--blue-bg);border:1px solid rgba(37,99,235,.3);color:var(--acc);white-space:nowrap;}
 .work-tag-x{cursor:pointer;opacity:.6;font-size:9px;margin-left:1px;}
 .work-tag-x:hover{opacity:1;}
-.work-search-inp{padding:3px 7px;border-radius:var(--r);border:1px solid var(--brd2);background:var(--bg3);color:var(--ink2);font-size:11px;font-family:var(--sans);outline:none;width:200px;cursor:pointer;}
+.work-search-inp{padding:3px 7px;border-radius:var(--r);border:1px solid var(--brd2);background:var(--bg3);color:var(--ink2);font-size:11px;font-family:var(--sans);outline:none;cursor:pointer;}
 .work-search-inp:focus{border-color:var(--acc);color:var(--ink);background:var(--bg2);}
-#work-search-wrap{position:relative;z-index:201;}
-.work-drop{position:absolute;top:calc(100% + 3px);left:0;z-index:500;background:var(--bg2);border:1px solid var(--brd2);border-radius:var(--r);box-shadow:0 4px 16px rgba(0,0,0,.12);min-width:280px;max-height:280px;overflow-y:auto;}
+.work-drop{position:absolute;top:calc(100% + 3px);right:0;width:min(380px,100%);z-index:500;background:var(--bg2);border:1px solid var(--brd2);border-radius:var(--r);box-shadow:0 4px 16px rgba(0,0,0,.12);max-height:min(280px,50vh);overflow-y:auto;}
 .work-drop::-webkit-scrollbar{width:4px;}
 .work-drop::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px;}
-.work-opt{padding:6px 10px;font-size:11px;color:var(--ink2);cursor:pointer;white-space:nowrap;display:flex;align-items:center;}
+.work-opt{padding:6px 10px;font-size:11px;color:var(--ink2);cursor:pointer;overflow-wrap:anywhere;display:flex;align-items:center;}
 .work-opt:hover{background:var(--bg3);color:var(--ink);}
 .work-opt.on{background:var(--blue-bg);color:var(--acc);font-weight:600;}
 .work-opt.empty{color:var(--ink3);font-style:italic;}
@@ -559,36 +563,26 @@ td.cell.s-empty .c-bar-fill{background:#94a3b8;}
 
 
 <!-- FILTERBAR -->
-<div class="filterbar">
-  <span class="fl">Корпус:</span>
-  <div class="chips" id="fc"><span class="chip on" onclick="setCorpus(this,'')">Все</span></div>
-  <div class="fsep"></div>
-  <span class="fl">Организация:</span>
-  <select class="fsel" id="forg" onchange="applyFiltersAndTags()"><option value="">Все</option></select>
-  <div class="fsep"></div>
-  <span class="fl">Место:</span>
-  <select class="fsel" id="fplace" onchange="applyFiltersAndTags()"><option value="">Все</option></select>
-  <div class="fsep"></div>
-  <span class="fl">Группа работ:</span>
-  <select class="fsel" id="flvl2" onchange="applyFiltersAndTags()"><option value="">Все</option></select>
-  <div class="fsep"></div>
-  <span class="fl">Вид работ:</span>
-  <select class="fsel" id="flvl1" onchange="applyFiltersAndTags()"><option value="">Все виды</option></select>
-  <div class="fsep"></div>
-  <span class="fl">Работа:</span>
-  <div class="work-search-wrap" id="work-search-wrap" onmousedown="event.stopPropagation()">
-    <input class="work-search-inp" id="work-search-inp" placeholder="Поиск работ…" autocomplete="new-password" name="work-search-no-autofill"
-      oninput="workSearchFilter(this.value)"
-      onfocus="showWorkDrop()">
-    <div class="work-drop" id="work-drop" style="display:none" onmousedown="event.stopPropagation()"></div>
+<div class="filterbar" role="group" aria-label="Фильтры шахматки">
+  <div class="filter-controls">
+    <div class="filter-fields">
+      <div class="chips" id="fc" role="group" aria-label="Корпуса"><span class="chip on" data-corpus="" onclick="setCorpus(this,'')">Все</span></div>
+      <select class="fsel" id="forg" aria-label="Организация" onchange="applyFiltersAndTags()"><option value="">Все организации</option></select>
+      <select class="fsel" id="fplace" aria-label="Место" onchange="applyFiltersAndTags()"><option value="">Все места</option></select>
+      <select class="fsel" id="flvl2" aria-label="Группа работ" onchange="applyFiltersAndTags()"><option value="">Все группы работ</option></select>
+      <select class="fsel" id="flvl1" aria-label="Вид работ" onchange="applyFiltersAndTags()"><option value="">Все виды работ</option></select>
+      <input class="work-search-inp" id="work-search-inp" aria-label="Работа" placeholder="Поиск работ…" autocomplete="new-password" name="work-search-no-autofill"
+        onmousedown="event.stopPropagation()" oninput="workSearchFilter(this.value)" onfocus="showWorkDrop()" onclick="showWorkDrop()" onkeydown="if(event.key==='Escape')hideWorkDrop()">
+    </div>
+    <div class="work-drop" id="work-drop" style="display:none" onmousedown="event.stopPropagation()">
+      <div class="filter-tags-bar" id="filter-tags-bar" style="display:none">
+        <div class="filter-tags-list" id="filter-tags-list"></div>
+        <span class="work-tags-toggle" id="work-tags-toggle" style="display:none" onclick="toggleWorkTags()"></span>
+        <div class="work-tags" id="work-tags"></div>
+      </div>
+      <div id="work-options"></div>
+    </div>
   </div>
-</div>
-
-<!-- FILTER TAGS BAR -->
-<div class="filter-tags-bar" id="filter-tags-bar" style="display:none">
-  <div class="filter-tags-list" id="filter-tags-list"></div>
-  <span class="work-tags-toggle" id="work-tags-toggle" style="display:none" onclick="toggleWorkTags()"></span>
-  <div class="work-tags" id="work-tags"></div>
 </div>
 
 <!-- CHECKBAR + PRESETS -->
@@ -913,7 +907,7 @@ var CHECK_LISTS=[], CL_MAP={}, STAFFING_DATA=[];
 var WORKS=[];
 
 function renderWorkDrop(query){
-  var drop=document.getElementById('work-drop');
+  var drop=document.getElementById('work-options');
   if(!drop) return;
   var q=query.toLowerCase().trim();
   var filtered=WORKS.filter(w=>!q||w.toLowerCase().includes(q));
@@ -962,7 +956,7 @@ function toggleWorkTags(){
 }
 function updateWorkInp(){
   var inp=document.getElementById('work-search-inp');
-  if(inp){inp.value='';inp.placeholder=FW.size===0?'Поиск работ…':'';}
+  if(inp){inp.value='';inp.placeholder=FW.size===0?'Поиск работ…':'Работы: '+FW.size;}
   var tags=document.getElementById('work-tags');
   var tgl=document.getElementById('work-tags-toggle');
   if(!tags) return;
@@ -1125,12 +1119,12 @@ function buildFilters(){
 
   var lvl1s=[...new Set(ROWS.map(r=>r.lvl1).filter(Boolean))].sort();
   var l1s=document.getElementById('flvl1');
-  l1s.innerHTML='<option value="">Все виды</option>';
+  l1s.innerHTML='<option value="">Все виды работ</option>';
   lvl1s.forEach(l=>l1s.innerHTML+='<option value="'+e(l)+'">'+e(l)+'</option>');
 
   var lvl2s=[...new Set(ROWS.map(r=>r.lvl2).filter(Boolean))].sort();
   var ls=document.getElementById('flvl2');
-  ls.innerHTML='<option value="">Все группы</option>';
+  ls.innerHTML='<option value="">Все группы работ</option>';
   lvl2s.forEach(l=>ls.innerHTML+='<option value="'+e(l)+'">'+e(l)+'</option>');
 
   var works=[...new Set(ROWS.map(r=>r.work).filter(Boolean))].sort();
