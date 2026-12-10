@@ -55,8 +55,8 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);height:100vh;
 .filterbar{padding:5px 16px;background:var(--bg2);border-bottom:1px solid var(--brd);flex-shrink:0;position:relative;z-index:200;}
 .filter-controls{position:relative;max-width:1120px;}
 .filter-fields{display:grid;grid-template-columns:repeat(6,minmax(152px,1fr));align-items:center;gap:7px;overflow-x:auto;scrollbar-width:thin;}
-.filter-fields .chips{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:thin;}
-.filter-fields .chip{padding-inline:3px;}
+.filter-fields .chips{flex-wrap:nowrap;gap:1.5px;overflow-x:auto;min-width:0;scrollbar-width:thin;}
+#fc .chip{display:grid;place-items:center;flex:0 0 24px;height:24px;padding:0;border-radius:0;}
 .filter-fields select,.filter-fields input{width:100%;min-width:0;height:24px;text-overflow:ellipsis;}
 .fl{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
 .chips{display:flex;gap:3px;flex-wrap:wrap;}
