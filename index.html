@@ -26,6 +26,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);height:100vh;
 #zoom-wrap{display:flex;flex-direction:column;height:100vh;width:100%;transform-origin:0 0;}
 
 /* ── TOPBAR ── */
+.portal-home{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;padding:4px 10px 4px 4px;border-radius:8px;background:#182231;color:#fff;text-decoration:none;white-space:nowrap;font-size:14px;font-weight:600;}
+.portal-home:hover{background:#223044;}
+.portal-home:focus-visible{outline:2px solid #2563eb;outline-offset:2px;}
+.portal-home-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#2563eb;font-size:14px;font-weight:700;}
 .topbar{display:flex;align-items:center;gap:10px;padding:0 16px;height:48px;background:var(--bg2);border-bottom:1px solid var(--brd);flex-shrink:0;z-index:300;position:relative;}
 .logo{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;}
 .logo-badge{background:var(--acc);color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.1em;}
@@ -534,7 +538,7 @@ td.cell.s-empty .c-bar-fill{background:#94a3b8;}
     Шахматка
   </div>
   <!-- Только при входе через портал на *.acons.space (applyPortalUI, 2026-09-16) -->
-  <a class="btn" id="portal-back" href="https://acons.space" style="display:none;text-decoration:none;" title="Вернуться к списку инструментов">← Портал acons.space</a>
+  <a class="portal-home" id="portal-back" href="https://acons.space" style="display:none" title="Все инструменты портала Аконс"><span class="portal-home-mark" aria-hidden="true">А</span>Портал Аконс</a>
   <div class="sep"></div>
   <button class="btn" onclick="reload()" title="Обновить">↻</button>
   <div class="sep"></div>
@@ -2516,7 +2520,7 @@ function applyRoleUI(){
 }
 
 // ─── ПОРТАЛ acons.space: интерфейс (только PORTAL_MODE) ───────────
-// Ссылка «← Портал» и «Выйти» — только при пропуске; у администратора по пропуску имя автора =
+// Ссылка «Портал Аконс» и «Выйти» — только при пропуске; у администратора по пропуску имя автора =
 // ФИО из пропуска (поле только для чтения); окно входа — «Войти через портал» без поля пароля.
 function applyPortalUI(){
   if(!PORTAL_MODE) return;
